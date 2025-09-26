@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakeupNick - Maquillaje Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores y fuentes */
+        :root {
+            --primary-color: #e91e63; /* Fucsia */
+            --secondary-color: #ffffff; /* Blanco */
+            --accent-color: #f8bbd9; /* Fucsia claro */
+            --text-color: #333333;
+            --light-gray: #f5f5f5;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Encabezado y navegación */
+        header {
+            background-color: var(--secondary-color);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .logo-letter {
+            color: var(--secondary-color);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            background-color: var(--light-gray);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Sección de bienvenida */
+        .welcome-section {
+            background: linear-gradient(to right, var(--secondary-color) 50%, var(--accent-color) 50%);
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .welcome-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .welcome-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .welcome-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .welcome-image img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .quote {
+            font-style: italic;
+            margin: 25px 0;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            background-color: var(--light-gray);
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 8px;
+        }
+
+        /* Sección de tutoriales */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .tutorials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .tutorial-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tutorial-video {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .tutorial-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .tutorial-info {
+            padding: 20px;
+        }
+
+        .tutorial-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Sección de productos */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-gray);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .add-to-cart:hover {
+            background-color: #c2185b;
+        }
+
+        /* Sección de testimonios */
+        .testimonials {
+            background-color: var(--light-gray);
+            padding: 50px 0;
+            margin-bottom: 50px;
+        }
+
+        .testimonial-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+
+        .testimonial-card {
+            flex: 0 0 auto;
+            width: 300px;
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            scroll-snap-align: start;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Sección de frases motivadoras */
+        .motivational-quotes {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .quote-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-item {
+            display: none;
+            padding: 20px;
+        }
+
+        .quote-item.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Carrito de compras */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: var(--secondary-color);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-header h2 {
+            color: var(--primary-color);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff0000;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background-color: #c2185b;
+        }
+
+        .cart-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--text-color);
+            color: var(--secondary-color);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cccccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .welcome-section {
+                padding: 40px 0;
+            }
+            
+            .welcome-content {
+                flex-direction: column;
+            }
+            
+            .welcome-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .whatsapp-float, .cart-icon {
+                bottom: 20px;
+            }
+            
+            .whatsapp-float {
+                left: 20px;
+            }
+            
+            .cart-icon {
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-circle">
+                        <span class="logo-letter">N</span>
+                    </div>
+                    <span class="logo-text">MakeupNick</span>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#tutoriales">Tutoriales</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de bienvenida -->
+    <section class="welcome-section" id="inicio">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h1>¡Hola! Soy Nicoll Nayarith</h1>
+                    <p class="subtitle">Maquilladora profesional apasionada por realzar tu belleza natural</p>
+                    <p>Estoy aquí para ayudarte a descubrir tu estilo único y brindarte los mejores consejos de maquillaje. Juntos podemos lograr el look perfecto para cualquier ocasión.</p>
+                    <blockquote class="quote">
+                        "La belleza comienza en el momento en que decides ser tú misma" - Coco Chanel
+                    </blockquote>
+                    <a href="https://wa.me/573202170713" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Contáctame por WhatsApp
+                    </a>
+                </div>
+                <div class="welcome-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Nicoll Nayarith - Maquilladora profesional">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de tutoriales -->
+    <section id="tutoriales">
+        <div class="container">
+            <h2 class="section-title">Tutoriales de Maquillaje</h2>
+            <div class="tutorials">
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <iframe src="https://www.youtube.com/embed/Hj3I0uRs1m0" allowfullscreen></iframe>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Cómo elegir el tono de base correcto</h3>
+                        <p>Aprende a identificar tu tono de piel y seleccionar la base perfecta para un acabado impecable.</p>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <iframe src="https://www.youtube.com/embed/BSTyuQV2nBw" allowfullscreen></iframe>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Maquillaje para principiantes (look natural)</h3>
+                        <p>Descubre los pasos básicos para crear un maquillaje natural que resalte tus mejores características.</p>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <iframe src="https://www.youtube.com/embed/EyRI8L6AJEQ" allowfullscreen></iframe>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Técnicas de contorno e iluminación</h3>
+                        <p>Domina el arte del contorneado para definir y realzar los rasgos de tu rostro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <section id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products">
+                <!-- Producto 1: Paleta de sombras -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://ateneaprofesional.com/cdn/shop/files/Atenea-Ecommerce-Enero9958-1080.jpg?v=1743916012&width=2048" alt="Paleta de sombras de ojos en tonos cálidos">
+                    </div>
+                    <div class="product-info">
+                        <h3>Paleta de Sombras Cálidas</h3>
+                        <p>Paleta con 12 tonos cálidos perfectos para crear looks versátiles.</p>
+                        <div class="product-price">$45.000</div>
+                        <button class="add-to-cart" data-id="1" data-name="Paleta de Sombras Cálidas" data-price="45000" data-image="https://ateneaprofesional.com/cdn/shop/files/Atenea-Ecommerce-Enero9958-1080.jpg?v=1743916012&width=2048">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 2: Kit de brochas -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://montoccosmetictools.com/cdn/shop/files/LP_655_LIO.png?v=1719258795&width=1200" alt="Kit de brochas de maquillaje">
+                    </div>
+                    <div class="product-info">
+                        <h3>Kit de Brochas Profesionales</h3>
+                        <p>Set completo de 12 brochas de alta calidad para una aplicación perfecta.</p>
+                        <div class="product-price">$65.000</div>
+                        <button class="add-to-cart" data-id="2" data-name="Kit de Brochas Profesionales" data-price="65000" data-image="https://montoccosmetictools.com/cdn/shop/files/LP_655_LIO.png?v=1719258795&width=1200">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 3: Tónico facial -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cocopinkstore.com/wp-content/uploads/2023/05/aguapurpure-1.jpg" alt="Tónico facial de agua de rosas">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tónico Facial Agua de Rosas</h3>
+                        <p>Hidrata y refresca tu piel con este tónico natural de agua de rosas.</p>
+                        <div class="product-price">$15.000</div>
+                        <button class="add-to-cart" data-id="3" data-name="Tónico Facial Agua de Rosas" data-price="15000" data-image="https://cocopinkstore.com/wp-content/uploads/2023/05/aguapurpure-1.jpg">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 4: Base cálida -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://almalatina.yanbal.com/wp-content/uploads/2018/10/01-home-maquillaje-tono-de-piel.jpg" alt="Base de maquillaje en tonos cálidos">
+                    </div>
+                    <div class="product-info">
+                        <h3>Base de Maquillaje - Tono Cálido</h3>
+                        <p>Base de larga duración con acabado natural para pieles cálidas.</p>
+                        <div class="product-price">$23.000</div>
+                        <button class="add-to-cart" data-id="4" data-name="Base de Maquillaje - Tono Cálido" data-price="23000" data-image="https://almalatina.yanbal.com/wp-content/uploads/2018/10/01-home-maquillaje-tono-de-piel.jpg">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 5: Base fría -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRFpXUWqdkH5ti-B9Ij5565v5Pr1kie_UfJw&s" alt="Base de maquillaje de tono frío">
+                    </div>
+                    <div class="product-info">
+                        <h3>Base de Maquillaje - Tono Frío</h3>
+                        <p>Base de cobertura media a completa para pieles con tonos fríos.</p>
+                        <div class="product-price">$23.000</div>
+                        <button class="add-to-cart" data-id="5" data-name="Base de Maquillaje - Tono Frío" data-price="23000" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRFpXUWqdkH5ti-B9Ij5565v5Pr1kie_UfJw&s">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 6: Lápiz labial -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://belcorpcolombia.vtexassets.com/arquivos/ids/1042004-800-800?v=638923454306530000&width=800&height=800&aspect=true" alt="Lápiz labial rojo mate">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lápiz Labial Rojo Mate</h3>
+                        <p>Labial de larga duración con acabado mate y pigmentación intensa.</p>
+                        <div class="product-price">$22.000</div>
+                        <button class="add-to-cart" data-id="6" data-name="Lápiz Labial Rojo Mate" data-price="22000" data-image="https://belcorpcolombia.vtexassets.com/arquivos/ids/1042004-800-800?v=638923454306530000&width=800&height=800&aspect=true">Añadir al Carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Producto 7: Kit Naya -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/8a/08/1e/8a081eff04564e8155f19dfe9cd00300.jpg" alt="Kit Naya con pinceles, labiales y paleta de sombras">
+                    </div>
+                    <div class="product-info">
+                        <h3>Kit Naya Completo</h3>
+                        <p>Kit especial que incluye pinceles, labiales y una paleta de sombras.</p>
+                        <div class="product-price">$110.000</div>
+                        <button class="add-to-cart" data-id="7" data-name="Kit Naya Completo" data-price="110000" data-image="https://i.pinimg.com/736x/8a/08/1e/8a081eff04564e8155f19dfe9cd00300.jpg">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de testimonios -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <div class="testimonial-container">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Nicoll transformó completamente mi look para mi boda. Su atención al detalle y profesionalismo son increíbles. ¡Quedé encantada!"</p>
+                    <p class="testimonial-author">- María González</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Los productos de MakeupNick son de excelente calidad. La paleta de sombras tiene una pigmentación increíble y dura todo el día."</p>
+                    <p class="testimonial-author">- Carolina Martínez</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Nicoll no solo me maquilló para un evento especial, sino que también me enseñó técnicas que puedo usar todos los días. ¡Totalmente recomendada!"</p>
+                    <p class="testimonial-author">- Andrea López</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"El kit de brochas es excelente. Son suaves, no irritan la piel y aplican el producto de manera uniforme. Vale cada peso invertido."</p>
+                    <p class="testimonial-author">- Sofia Ramírez</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de frases motivadoras -->
+    <section class="motivational-quotes">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Frases Motivadoras</h2>
+            <div class="quote-slider">
+                <div class="quote-item active">
+                    <p class="quote-text">"El maquillaje no es una máscara que oculta quién eres, es un arte que celebra quién eres."</p>
+                </div>
+                <div class="quote-item">
+                    <p class="quote-text">"No existe la mujer fea, solo existe la mujer que no sabe lo bella que es."</p>
+                </div>
+                <div class="quote-item">
+                    <p class="quote-text">"Tu belleza única merece ser destacada. Permíteme ayudarte a descubrirla."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito de compras -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Los productos se agregarán aquí dinámicamente -->
+        </div>
+        <div class="cart-total">Total: $0</div>
+        <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+
+    <!-- Icono del carrito -->
+    <div class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count">0</span>
+    </div>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/573202170713" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Pie de página -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MakeupNick</h3>
+                    <p>Maquillaje profesional para realzar tu belleza natural. Servicios personalizados y productos de alta calidad.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-phone"></i> 320 217 0713</p>
+                    <p><i class="fas fa-envelope"></i> info@makeupnick.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bogotá, Colombia</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#tutoriales">Tutoriales</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#testimonios">Testimonios</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MakeupNick. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad del carrito de compras
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartSidebar = document.querySelector('.cart-sidebar');
+            const closeCart = document.querySelector('.close-cart');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const cartTotal = document.querySelector('.cart-total');
+            const cartCount = document.querySelector('.cart-count');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('nav ul');
+            
+            let cart = [];
+            
+            // Abrir/cerrar carrito
+            cartIcon.addEventListener('click', () => {
+                cartSidebar.classList.add('active');
+            });
+            
+            closeCart.addEventListener('click', () => {
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Menú móvil
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Añadir productos al carrito
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const product = {
+                        id: button.getAttribute('data-id'),
+                        name: button.getAttribute('data-name'),
+                        price: parseInt(button.getAttribute('data-price')),
+                        image: button.getAttribute('data-image')
+                    };
+                    
+                    // Verificar si el producto ya está en el carrito
+                    const existingItem = cart.find(item => item.id === product.id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        product.quantity = 1;
+                        cart.push(product);
+                    }
+                    
+                    updateCart();
+                    cartSidebar.classList.add('active');
+                    
+                    // Efecto visual de confirmación
+                    button.textContent = '¡Añadido!';
+                    setTimeout(() => {
+                        button.textContent = 'Añadir al Carrito';
+                    }, 1500);
+                });
+            });
+            
+            // Actualizar carrito
+            function updateCart() {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                let count = 0;
+                
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    count += item.quantity;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.classList.add('cart-item');
+                    cartItemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${(item.price * item.quantity).toLocaleString()}</div>
+                            <div>Cantidad: ${item.quantity}</div>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">&times;</button>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+                
+                cartTotal.textContent = `Total: $${total.toLocaleString()}`;
+                cartCount.textContent = count;
+                
+                // Añadir eventos a los botones de eliminar
+                const removeButtons = document.querySelectorAll('.remove-item');
+                removeButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== id);
+                        updateCart();
+                    });
+                });
+            }
+            
+            // Finalizar compra
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('Tu carrito está vacío. Agrega algunos productos antes de finalizar la compra.');
+                    return;
+                }
+                
+                // Crear mensaje de WhatsApp
+                let message = '¡Hola! Quiero realizar la siguiente compra:%0A%0A';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    message += `- ${item.name} (x${item.quantity}): $${(item.price * item.quantity).toLocaleString()}%0A`;
+                    total += item.price * item.quantity;
+                });
+                
+                message += `%0ATotal: $${total.toLocaleString()}%0A%0A`;
+                message += 'Por favor, confírmame la disponibilidad y el proceso de pago.';
+                
+                // Abrir WhatsApp
+                window.open(`https://wa.me/573202170713?text=${message}`, '_blank');
+                
+                // Vaciar carrito
+                cart = [];
+                updateCart();
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Carrusel de frases motivadoras
+            const quoteItems = document.querySelectorAll('.quote-item');
+            let currentQuoteIndex = 0;
+            
+            function showNextQuote() {
+                quoteItems[currentQuoteIndex].classList.remove('active');
+                currentQuoteIndex = (currentQuoteIndex + 1) % quoteItems.length;
+                quoteItems[currentQuoteIndex].classList.add('active');
+            }
+            
+            setInterval(showNextQuote, 5000);
+        });
+    </script>
+</body>
+</html>
